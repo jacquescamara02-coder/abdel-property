@@ -108,10 +108,12 @@ export function SubmissionForm() {
     if (picked.length) {
       const exts = picked.map((x) => ({ ext: (x.type.split("/")[1] === "jpeg" ? "jpg" : x.type.split("/")[1]) as "jpg" | "png" | "webp" }));
       const slots = await createPhotoUploadSlots({ data: { files: exts } });
-      for (let i = 0; i < picked.length; i++) {
-        const { error } = await supabase.storage.from("annonces").uploadToSignedUrl(slots[i].path, slots[i].token, picked[i]);
+      for (const [i, file] of picked.entries()) {
+        const slot = slots[i];
+        if (!slot) throw new Error("missing slot");
+        const { error } = await supabase.storage.from("annonces").uploadToSignedUrl(slot.path, slot.token, file);
         if (error) throw error;
-        paths.push(slots[i].path);
+        paths.push(slot.path);
       }
     }
     const { error } = await supabase.from("submissions").insert({
