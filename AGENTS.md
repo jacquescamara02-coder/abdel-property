@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Listings live in `src/data/listings.ts` (copied from the client's Replit site); no admin yet, so edit there.
+- Visitor forms (appointments, submissions, inquiries) insert directly into Cloud tables via the browser client; tables are insert-only for visitors, photos go to the private `annonces` bucket.
+- Shared header/footer/WhatsApp button wrap `<Outlet />` in `__root.tsx` via `SiteLayout`.

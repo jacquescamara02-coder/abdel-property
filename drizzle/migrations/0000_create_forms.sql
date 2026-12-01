@@ -1,0 +1,12 @@
+CREATE TABLE public.appointments (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), first_name text NOT NULL, last_name text NOT NULL, phone text NOT NULL, email text, commune text, intent text NOT NULL, listing_ref text, preferred_date date, time_slot text, message text, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE public.submissions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), first_name text NOT NULL, last_name text NOT NULL, phone text NOT NULL, email text, commune text NOT NULL, category text NOT NULL, intent text NOT NULL, surface text, price text, description text NOT NULL, photo_paths text[] NOT NULL DEFAULT '{}', created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE public.inquiries (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), first_name text NOT NULL, last_name text NOT NULL, phone text NOT NULL, email text, project_type text NOT NULL, surface text, commune text, message text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+GRANT INSERT ON public.appointments, public.submissions, public.inquiries TO anon, authenticated;
+GRANT ALL ON public.appointments, public.submissions, public.inquiries TO service_role;
+ALTER TABLE public.appointments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.submissions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.inquiries ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "public insert" ON public.appointments FOR INSERT TO anon, authenticated WITH CHECK (length(first_name) BETWEEN 1 AND 100 AND length(phone) BETWEEN 4 AND 30);
+CREATE POLICY "public insert" ON public.submissions FOR INSERT TO anon, authenticated WITH CHECK (length(first_name) BETWEEN 1 AND 100 AND length(phone) BETWEEN 4 AND 30 AND cardinality(photo_paths) <= 6);
+CREATE POLICY "public insert" ON public.inquiries FOR INSERT TO anon, authenticated WITH CHECK (length(first_name) BETWEEN 1 AND 100 AND length(phone) BETWEEN 4 AND 30);
+CREATE POLICY "anon upload annonces" ON storage.objects FOR INSERT TO anon, authenticated WITH CHECK (bucket_id = 'annonces');
