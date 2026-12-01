@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Abdel Property
+
+Réfère-moi ces sites web de façon textuelle et exacte. N'oublie absolument rien. C'est moi qui les fais sur Replit, donc c'est mon site, donc refait-le exactement :  https://abdel-immo-real-estate-website--jacquescamara02.replit.app/
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://abdel-property.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/21ab8d82-f0f7-42c1-8b5e-d065870268aa).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
