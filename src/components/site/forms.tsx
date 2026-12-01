@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { CheckCircle2, AlertCircle, Loader2, ImagePlus, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { CATEGORIES, ZONES } from "@/lib/site";
+import { createPhotoUploadSlots } from "@/lib/uploads.functions";
 
 const fieldCls = "mt-1.5 w-full rounded-md border border-input bg-card px-3.5 py-3 text-sm outline-hidden transition-colors duration-200 focus:border-primary focus:ring-3 focus:ring-primary/15";
 
@@ -103,11 +104,15 @@ export function SubmissionForm() {
   const [files, setFiles] = useState<File[]>([]);
   const f = useForm(async (d) => {
     const paths: string[] = [];
-    for (const file of files.slice(0, 6)) {
-      const path = `${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9.]/g, "_")}`;
-      const { error } = await supabase.storage.from("annonces").upload(path, file);
-      if (error) throw error;
-      paths.push(path);
+    const picked = files.slice(0, 6);
+    if (picked.length) {
+      const exts = picked.map((x) => ({ ext: (x.type.split("/")[1] === "jpeg" ? "jpg" : x.type.split("/")[1]) as "jpg" | "png" | "webp" }));
+      const slots = await createPhotoUploadSlots({ data: { files: exts } });
+      for (let i = 0; i < picked.length; i++) {
+        const { error } = await supabase.storage.from("annonces").uploadToSignedUrl(slots[i].path, slots[i].token, picked[i]);
+        if (error) throw error;
+        paths.push(slots[i].path);
+      }
     }
     const { error } = await supabase.from("submissions").insert({
       first_name: v(d, "firstName")!, last_name: v(d, "lastName")!, phone: v(d, "phone")!, email: v(d, "email"),
