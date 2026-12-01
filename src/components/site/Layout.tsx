@@ -26,7 +26,12 @@ function Header() {
       </Link>
     );
   };
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
   return (
+    <>
     <header className="sticky top-0 z-40 bg-card/95 backdrop-blur">
       <div className="border-b bg-background">
         <div className="page-width flex h-8 items-center justify-between text-[11px] text-muted-foreground">
@@ -73,24 +78,32 @@ function Header() {
           </div>
         </div>
       </div>
+    </header>
       {open && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-card p-5 lg:hidden">
-          <div className="mb-4 flex items-center justify-between">
-            <strong className="font-heading">Explorer ABDEL IMMO</strong>
-            <button onClick={() => setOpen(false)} aria-label="Fermer" className="grid size-11 place-items-center rounded-md border"><X /></button>
+        <div role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-[60] flex flex-col bg-card lg:hidden">
+          <div className="flex h-[76px] shrink-0 items-center justify-between border-b px-5">
+            <img src="/images/abdel-immo-logo.jpeg" alt="ABDEL IMMO" className="h-12 w-auto" />
+            <button onClick={() => setOpen(false)} aria-label="Fermer" className="grid size-11 place-items-center rounded-md border transition-colors duration-200 hover:bg-pale"><X /></button>
           </div>
-          {NAV.map(([t, s, h], i) => (
-            <NavA key={t} href={h} className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-b py-3">
-              <span data-testid={`mobile-nav-${i + 1}`} className="min-w-0">
-                <span className="block font-semibold">{t}</span>
-                <small className="text-muted-foreground">{s}</small>
-              </span>
-              <ArrowRight size={17} className="text-primary" />
-            </NavA>
-          ))}
+          <div className="flex-1 overflow-y-auto px-5 pb-6 pt-4">
+            <p className="mb-2 text-xs font-bold uppercase tracking-widest text-primary">Explorer ABDEL IMMO</p>
+            {NAV.map(([t, s, h], i) => (
+              <NavA key={t} href={h} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b py-4 transition-colors duration-200 hover:text-primary">
+                <span data-testid={`mobile-nav-${i + 1}`} className="min-w-0">
+                  <span className="block text-base font-semibold">{t}</span>
+                  <small className="block text-sm text-muted-foreground">{s}</small>
+                </span>
+                <ArrowRight size={18} className="shrink-0 text-primary" />
+              </NavA>
+            ))}
+          </div>
+          <div className="grid shrink-0 grid-cols-2 gap-3 border-t p-5">
+            <a href={`tel:+226${PHONE}`} className="flex items-center justify-center gap-2 rounded-md border px-4 py-3 text-sm font-bold"><Phone size={16} /> Appeler</a>
+            <a href={WA} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-bold text-primary-foreground"><MessageCircle size={16} /> WhatsApp</a>
+          </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
 
