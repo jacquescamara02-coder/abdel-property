@@ -73,7 +73,7 @@ export function AppointmentForm({ listingRef }: { listingRef?: string }) {
   const f = useForm(async (d) => {
     const { error } = await supabase.from("appointments").insert({
       first_name: v(d, "firstName")!, last_name: v(d, "lastName")!, phone: v(d, "phone")!, email: v(d, "email"),
-      commune: v(d, "commune"), intent: v(d, "intent")!, listing_ref: v(d, "listingId"), preferred_date: v(d, "date"), time_slot: v(d, "timeSlot"), message: v(d, "message"),
+      commune: v(d, "commune"), desired_location: v(d, "desiredLocation"), intent: v(d, "intent")!, listing_ref: v(d, "listingId"), preferred_date: v(d, "date"), time_slot: v(d, "timeSlot"), message: v(d, "message"),
     });
     if (error) throw error;
   });
@@ -88,6 +88,7 @@ export function AppointmentForm({ listingRef }: { listingRef?: string }) {
       <Field label="Téléphone" name="phone" type="tel" required />
       <Field label="Email (optionnel)" name="email" type="email" />
       <Select label="Votre commune" name="commune" options={zoneOptions} />
+      <Field label="Lieu souhaité (quartier, secteur ou localité)" name="desiredLocation" placeholder="Ex. : Ouaga 2000, secteur 15" />
       <Select label="Vous souhaitez" name="intent" required options={[["visite", "Visiter un bien"], ["renseignements", "Obtenir des renseignements"], ["vendre", "Vendre mon bien"], ["grand_projet", "Projet de grande superficie"]]} />
       <label className="block text-xs font-semibold">Référence du bien (optionnel)
         <input name="listingId" defaultValue={listingRef} className={fieldCls} />

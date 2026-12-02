@@ -24,10 +24,12 @@ export const CATEGORIES: [string, string][] = [
   ["villa", "Villa"],
   ["mini-villa", "Mini-villa"],
   ["appartement", "Appartement"],
-  ["celibatorium", "Célibatorium"],
+  ["celibatorium", "Célibatarium"],
   ["residence", "Résidence"],
   ["local_commercial", "Local commercial"],
   ["immeuble_pro", "Immeuble professionnel"],
+  ["grande_surface", "Grande surface pour usine, industrie ou ferme"],
+  ["projet_industriel", "Projet industriel et autres"],
 ];
 
 export const categoryLabel = (c: string) => CATEGORIES.find(([k]) => k === c)?.[1] ?? c;

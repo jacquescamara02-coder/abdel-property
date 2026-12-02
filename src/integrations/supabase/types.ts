@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           commune: string | null
           created_at: string
+          desired_location: string | null
           email: string | null
           first_name: string
           id: string
@@ -33,6 +34,7 @@ export type Database = {
         Insert: {
           commune?: string | null
           created_at?: string
+          desired_location?: string | null
           email?: string | null
           first_name: string
           id?: string
@@ -47,6 +49,7 @@ export type Database = {
         Update: {
           commune?: string | null
           created_at?: string
+          desired_location?: string | null
           email?: string | null
           first_name?: string
           id?: string

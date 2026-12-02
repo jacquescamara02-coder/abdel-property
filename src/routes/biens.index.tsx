@@ -3,7 +3,7 @@ import { SlidersHorizontal, SearchX, School, Tractor, HeartHandshake, Baby, Fact
 import { listings } from "@/data/listings";
 import { CATEGORIES, WA, ZONES, categoryLabel } from "@/lib/site";
 import { CtaBand } from "@/components/site/Layout";
-import { PageHero, PropertyCard, Reveal, SectionTitle, Eyebrow } from "@/components/site/ui";
+import { PageHero, PropertyCard, Reveal, SectionTitle, Eyebrow, WhatsAppIcon } from "@/components/site/ui";
 import { InquiryForm } from "@/components/site/forms";
 
 type S = { tab?: string; category?: string; zone?: string; status?: string; minPrice?: string; maxPrice?: string; minSurface?: string; maxSurface?: string; sort?: string };
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/biens/")({
 const groups: Record<string, string[]> = {
   land: ["terrain", "parcelle"],
   built: ["villa", "mini-villa", "appartement", "celibatorium", "residence"],
-  business: ["local_commercial", "immeuble_pro"],
+  business: ["local_commercial", "immeuble_pro", "grande_surface", "projet_industriel"],
 };
 
 const inputCls = "mt-1.5 w-full rounded-md border border-input bg-card px-3 py-2.5 text-sm outline-hidden focus:border-primary";
@@ -103,7 +103,7 @@ function Biens() {
                 <SearchX className="mx-auto text-primary" size={32} />
                 <h3 className="mt-3 font-semibold">Aucun bien ne correspond à votre recherche</h3>
                 <p className="mt-1 text-sm text-muted-foreground">Essayez d’élargir vos critères ou contactez-nous pour une recherche personnalisée.</p>
-                <a href={WA} className="mt-4 inline-block text-sm font-bold text-primary">Parler à un conseiller →</a>
+                <a href={WA} target="_blank" rel="noreferrer" aria-label="Parler à un conseiller sur WhatsApp" title="Parler à un conseiller sur WhatsApp" className="mx-auto mt-4 grid size-11 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5"><WhatsAppIcon size={20} /></a>
               </div>
             )}
           </div>

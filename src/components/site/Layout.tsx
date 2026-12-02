@@ -1,8 +1,8 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, ChevronDown, Clock, Facebook, Instagram, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Facebook, Instagram, MapPin, Menu, Phone, X } from "lucide-react";
 import { NAV, PHONE, PHONE2, WA } from "@/lib/site";
-import { Eyebrow } from "./ui";
+import { Eyebrow, WhatsAppIcon } from "./ui";
 
 function NavA({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
   const [path, hash] = href.split("#");
@@ -34,12 +34,9 @@ function Header() {
     <>
     <header className="sticky top-0 z-40 bg-card/95 backdrop-blur">
       <div className="border-b bg-background">
-        <div className="page-width flex h-8 items-center justify-between text-[11px] text-muted-foreground">
+        <div className="page-width flex h-8 items-center justify-end text-[11px] text-muted-foreground sm:justify-between">
           <span className="hidden sm:inline">Votre partenaire immobilier à Ouagadougou</span>
-          <span className="flex items-center gap-2">
-            <Clock size={13} /> Lun–Sam · 8h–18h <span className="text-border">|</span>
-            <a href={`tel:+226${PHONE}`} className="font-semibold text-primary">+226 73 77 23 44</a>
-          </span>
+          <a href={`tel:+226${PHONE}`} className="font-semibold text-primary">+226 73 77 23 44</a>
         </div>
       </div>
       <div className="border-b">
@@ -71,8 +68,8 @@ function Header() {
             {link("/contact", "Contact")}
           </nav>
           <div className="flex items-center gap-2">
-            <a href={WA} target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-md bg-primary px-4 py-3 text-[13px] font-bold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex">
-              <MessageCircle size={16} /> WhatsApp
+            <a href={WA} target="_blank" rel="noreferrer" aria-label="Contacter ABDEL IMMO sur WhatsApp" title="WhatsApp" className="hidden size-11 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 sm:grid">
+              <WhatsAppIcon size={21} />
             </a>
             <button onClick={() => setOpen(true)} aria-label="Ouvrir le menu" className="grid size-11 place-items-center rounded-md border lg:hidden"><Menu size={20} /></button>
           </div>
@@ -97,9 +94,9 @@ function Header() {
               </NavA>
             ))}
           </div>
-          <div className="grid shrink-0 grid-cols-2 gap-3 border-t p-5">
+          <div className="grid shrink-0 grid-cols-[1fr_auto] items-center gap-3 border-t p-5">
             <a href={`tel:+226${PHONE}`} className="flex items-center justify-center gap-2 rounded-md border px-4 py-3 text-sm font-bold"><Phone size={16} /> Appeler</a>
-            <a href={WA} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 text-sm font-bold text-primary-foreground"><MessageCircle size={16} /> WhatsApp</a>
+            <a href={WA} target="_blank" rel="noreferrer" aria-label="Contacter ABDEL IMMO sur WhatsApp" title="WhatsApp" className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground"><WhatsAppIcon size={20} /></a>
           </div>
         </div>
       )}
@@ -120,7 +117,7 @@ export function CtaBand() {
         </div>
         <div className="flex w-full flex-col gap-3 md:w-64">
           <a href={`tel:+226${PHONE}`} className="flex items-center justify-center gap-2 rounded-md border border-primary-foreground/50 px-5 py-3.5 text-sm font-bold transition-colors duration-200 hover:bg-primary-foreground/10"><Phone size={18} /> +226 73 77 23 44</a>
-          <a href={WA} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-md bg-brand px-5 py-3.5 text-sm font-bold text-navy transition-transform duration-200 hover:-translate-y-0.5"><MessageCircle size={17} /> WhatsApp</a>
+          <a href={WA} target="_blank" rel="noreferrer" aria-label="Contacter ABDEL IMMO sur WhatsApp" title="WhatsApp" className="grid size-12 place-items-center self-center rounded-full bg-brand text-navy transition-transform duration-200 hover:-translate-y-0.5"><WhatsAppIcon size={22} /></a>
           <Link to="/contact" hash="rendez-vous" className="flex items-center justify-center gap-2 py-2 text-sm font-bold">Prendre rendez-vous <ArrowUpRight size={16} /></Link>
         </div>
       </div>
@@ -136,7 +133,7 @@ function Footer() {
           <div className="inline-block rounded bg-card p-2"><img src="/images/abdel-immo-logo.jpeg" alt="ABDEL IMMO" className="h-14 w-auto" loading="lazy" /></div>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-navy-foreground/80">Des choix immobiliers éclairés, au plus près de vos projets et de votre réalité.</p>
           <div className="mt-5 flex gap-2">
-            {[["https://www.facebook.com/", "Facebook", <Facebook size={15} key="f" />], ["https://www.instagram.com/", "Instagram", <Instagram size={15} key="i" />], [WA, "WhatsApp", <MessageCircle size={15} key="w" />]].map(([h, l, ic]) => (
+            {[["https://www.facebook.com/", "Facebook", <Facebook size={15} key="f" />], ["https://www.instagram.com/", "Instagram", <Instagram size={15} key="i" />], [WA, "WhatsApp", <WhatsAppIcon size={15} key="w" />]].map(([h, l, ic]) => (
               <a key={l as string} href={h as string} aria-label={l as string} target="_blank" rel="noreferrer" className="grid size-9 place-items-center rounded-full border border-navy-foreground/25 transition-colors duration-200 hover:border-brand hover:text-brand">{ic}</a>
             ))}
           </div>
@@ -153,7 +150,6 @@ function Footer() {
             <li><a href={`tel:+226${PHONE}`} className="flex gap-3 hover:text-brand"><Phone size={16} className="text-brand" /> 73 77 23 44</a></li>
             <li><a href={`tel:+226${PHONE2}`} className="flex gap-3 hover:text-brand"><Phone size={16} className="text-brand" /> 75 76 94 94</a></li>
             <li className="flex gap-3"><MapPin size={17} className="shrink-0 text-brand" /><span>Nagrin, vers la station ORIX<br />Ouagadougou, Burkina Faso</span></li>
-            <li className="flex gap-3"><Clock size={17} className="text-brand" /> Lundi–samedi, 8h–18h</li>
           </ul>
         </div>
       </div>
@@ -171,8 +167,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <Header />
       <main>{children}</main>
       <Footer />
-      <a href={WA} target="_blank" rel="noreferrer" aria-label="Contacter ABDEL IMMO sur WhatsApp" data-testid="link-floating-whatsapp" className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3.5 text-sm font-bold text-navy shadow-lg transition-transform duration-200 hover:-translate-y-0.5">
-        <MessageCircle size={22} /> <span>Discuter</span>
+      <a href={WA} target="_blank" rel="noreferrer" aria-label="Contacter ABDEL IMMO sur WhatsApp" title="WhatsApp" data-testid="link-floating-whatsapp" className="fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-brand text-navy shadow-lg transition-transform duration-200 hover:-translate-y-0.5">
+        <WhatsAppIcon size={26} />
       </a>
     </div>
   );

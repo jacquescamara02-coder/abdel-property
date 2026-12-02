@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Clock, ExternalLink, Facebook, Instagram, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Facebook, Instagram, MapPin, Phone } from "lucide-react";
 import { MAPS, PHONE, PHONE2, WA } from "@/lib/site";
-import { Eyebrow, PageHero, Reveal } from "@/components/site/ui";
+import { Eyebrow, PageHero, Reveal, WhatsAppIcon } from "@/components/site/ui";
 import { AppointmentForm } from "@/components/site/forms";
 
 export const Route = createFileRoute("/contact")({
@@ -39,9 +39,8 @@ function Contact() {
             </a>
           ))}
           <div className="flex gap-3 pt-2"><MapPin className="text-brand" /><span><small className="block text-[10px] tracking-wider opacity-70">NOUS TROUVER</small><b>Nagrin, vers la station ORIX</b><p className="text-sm opacity-80">Ouagadougou, Burkina Faso</p></span></div>
-          <div className="flex gap-3"><Clock className="text-brand" /><span><small className="block text-[10px] tracking-wider opacity-70">HORAIRES</small><b>Lundi à samedi</b><p className="text-sm opacity-80">8h–18h</p></span></div>
           <div className="flex flex-wrap gap-2 pt-2 text-sm">
-            <a href={WA} className="inline-flex items-center gap-1.5 rounded-full border border-navy-foreground/25 px-3 py-2 hover:border-brand"><MessageCircle size={16} /> WhatsApp</a>
+            <a href={WA} target="_blank" rel="noreferrer" aria-label="Contacter ABDEL IMMO sur WhatsApp" title="WhatsApp" className="grid size-10 place-items-center rounded-full border border-navy-foreground/25 transition-colors duration-200 hover:border-brand hover:text-brand"><WhatsAppIcon size={18} /></a>
             <a href="https://www.facebook.com/" className="inline-flex items-center gap-1.5 rounded-full border border-navy-foreground/25 px-3 py-2 hover:border-brand"><Facebook size={16} /> Facebook</a>
             <a href="https://www.instagram.com/" className="inline-flex items-center gap-1.5 rounded-full border border-navy-foreground/25 px-3 py-2 hover:border-brand"><Instagram size={16} /> Instagram</a>
           </div>
@@ -56,9 +55,9 @@ function Contact() {
         </div>
       </section>
       <section className="page-width flex flex-col items-start gap-6 py-16 md:flex-row md:items-center">
-        <div className="grid size-14 shrink-0 place-items-center rounded-full bg-brand text-navy"><MessageCircle /></div>
-        <div className="flex-1"><small className="text-[11px] font-bold tracking-[0.14em] text-primary">UN ÉCHANGE RAPIDE</small><h2 className="display text-3xl">Une réponse sur WhatsApp ?</h2><p className="mt-2 text-muted-foreground">Envoyez-nous un message. Nous vous répondons pendant nos horaires d’ouverture.</p></div>
-        <a href={WA} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5">Démarrer la conversation <ArrowRight size={17} /></a>
+        <div className="grid size-14 shrink-0 place-items-center rounded-full bg-brand text-navy"><WhatsAppIcon size={25} /></div>
+        <div className="flex-1"><small className="text-[11px] font-bold tracking-[0.14em] text-primary">UN ÉCHANGE RAPIDE</small><h2 className="display text-3xl">Une réponse sur WhatsApp ?</h2><p className="mt-2 text-muted-foreground">Envoyez-nous un message. Notre équipe vous répond rapidement.</p></div>
+        <a href={WA} target="_blank" rel="noreferrer" aria-label="Démarrer une conversation WhatsApp" title="Démarrer une conversation WhatsApp" className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5"><WhatsAppIcon size={22} /></a>
       </section>
     </>
   );
