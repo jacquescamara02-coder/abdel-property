@@ -47,7 +47,7 @@ function Services() {
           {SERVICES.map(([t, d, I, items], i) => (
             <Reveal key={t} delay={(i % 2) * 100}>
               <article className="lift h-full rounded-xl border-t-2 border-gold bg-card p-7 shadow-sm">
-                <div className="flex items-center justify-between"><I size={24} className="text-primary" /><small className="font-mono text-xs text-gold">{String(i + 1).padStart(2, "0")} / SERVICE</small></div>
+                <I size={24} className="text-primary" />
                 <h3 className="display mt-5 text-2xl">{t}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
                 <ul className="mt-5 space-y-2 text-sm">{items.map((x) => <li key={x} className="flex items-center gap-2"><Check size={15} className="text-primary" /> {x}</li>)}</ul>

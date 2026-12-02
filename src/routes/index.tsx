@@ -149,7 +149,7 @@ function Home() {
                 <img src={zoneImgs[i % 3]} alt="" loading="lazy" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-linear-to-t from-navy/85 to-transparent" />
                 <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-navy-foreground">
-                  <span><small className="block font-mono text-[10px] uppercase tracking-wider opacity-80">{String(i + 1).padStart(2, "0")} · Zone d’intervention</small><strong className="font-heading text-lg tracking-tight">{z}</strong></span>
+                  <span><small className="block font-mono text-[10px] uppercase tracking-wider opacity-80">Zone d’intervention</small><strong className="font-heading text-lg tracking-tight">{z}</strong></span>
                   <ArrowUpRight size={18} className="text-gold transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </div>
               </Link>

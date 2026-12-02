@@ -114,9 +114,9 @@ function Biens() {
         <div className="page-width">
           <Reveal className="mb-10"><SectionTitle eyebrow="Du Grand Ouaga à vos projets" title="Nos zones d’intervention" subtitle="Des quartiers et localités que nous connaissons, et que nous prenons le temps de vous faire découvrir." /></Reveal>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {ZONES.map((z, i) => (
+            {ZONES.map((z) => (
               <Link key={z} to="/biens" search={{ zone: z }} hash="catalogue" className="lift flex items-center gap-3 rounded-xl border bg-card p-4">
-                <span className="font-mono text-xs text-gold">{String(i + 1).padStart(2, "0")}</span><strong className="text-sm">{z}</strong>
+                <span className="size-1.5 shrink-0 rounded-full bg-gold" /><strong className="text-sm">{z}</strong>
               </Link>
             ))}
           </div>
