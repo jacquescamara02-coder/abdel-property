@@ -159,13 +159,25 @@
   .zoom-img img { transition: transform .7s var(--ease); }
   .zoom-img:hover img { transform: scale(1.05); }
   .rise { animation: rise 1s var(--ease) both; }
+  .search-panel { box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--navy) 40%, transparent); }
+  .whatsapp-float { transition: transform 220ms var(--ease), box-shadow 220ms var(--ease); }
+  .whatsapp-float::before { content: ""; position: absolute; inset: -5px; border: 1px solid var(--primary); border-radius: inherit; pointer-events: none; animation: whatsapp-ring 7s var(--ease) infinite; }
+  .whatsapp-float > svg { animation: whatsapp-nudge 7s var(--ease) infinite; }
+  .whatsapp-float:hover, .whatsapp-float:focus-visible { transform: translateY(-3px); }
+  .whatsapp-float:hover::before, .whatsapp-float:focus-visible::before, .whatsapp-float:hover > svg, .whatsapp-float:focus-visible > svg { animation-play-state: paused; }
+  .whatsapp-float:active { transform: translateY(0) scale(.96); }
 }
+@keyframes whatsapp-ring { 0%, 35%, 100% { opacity: 0; transform: scale(1); } 8% { opacity: .4; } 28% { opacity: 0; transform: scale(1.35); } }
+@keyframes whatsapp-nudge { 0%, 7%, 25%, 100% { transform: rotate(0); } 12% { transform: rotate(-8deg); } 18% { transform: rotate(6deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.12); } }
 .kenburns { animation: kenburns 22s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .rise, .kenburns { animation: none; }
+  .whatsapp-float::before { animation: none; opacity: 0; }
+  .whatsapp-float > svg { animation: none; }
+  .whatsapp-float { transition: none; }
   html { scroll-behavior: auto; }
 }
 @layer base {

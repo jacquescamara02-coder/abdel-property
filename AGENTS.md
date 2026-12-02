@@ -33,3 +33,4 @@ use the editor.
 - Listings live in `src/data/listings.ts` (copied from the client's Replit site); no admin yet, so edit there.
 - Visitor forms (appointments, submissions, inquiries) insert directly into Cloud tables via the browser client; tables are insert-only for visitors, photos go to the private `annonces` bucket.
 - Shared header/footer/WhatsApp button wrap `<Outlet />` in `__root.tsx` via `SiteLayout`.
+- HomeSearchForm keeps known-zone catalogue searches separate from personalized requests stored in appointments, so free locations and contact details reach the owner without changing catalogue filters.

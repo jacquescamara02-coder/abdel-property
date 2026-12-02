@@ -1,5 +1,9 @@
 # Demandes en cours
 
+- [x] Permettre une localisation libre et transmettre les recherches personnalisées depuis le formulaire d’accueil.
+- [x] Animer discrètement le bouton WhatsApp en respectant les préférences de mouvement.
+- [x] Vérifier l’enregistrement réel, les tests et l’affichage aux quatre tailles d’écran.
+
 - [x] Corriger « Célibatorium » en « Célibatarium » partout.
 - [x] Ajouter les types « Grande surface pour usine, industrie ou ferme » et « Projet industriel et autres ».
 - [x] Remplacer les boutons WhatsApp par le seul logo WhatsApp, avec nom accessible.

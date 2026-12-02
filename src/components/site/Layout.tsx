@@ -167,7 +167,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <Header />
       <main>{children}</main>
       <Footer />
-      <a href={WA} target="_blank" rel="noreferrer" aria-label="Contacter ABDEL IMMO sur WhatsApp" title="WhatsApp" data-testid="link-floating-whatsapp" className="fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-brand text-navy shadow-lg transition-transform duration-200 hover:-translate-y-0.5">
+      <a href={WA} target="_blank" rel="noreferrer" aria-label="Contacter ABDEL IMMO sur WhatsApp" title="WhatsApp" data-testid="link-floating-whatsapp" className="whatsapp-float fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-brand text-navy shadow-lg">
         <WhatsAppIcon size={26} />
       </a>
     </div>

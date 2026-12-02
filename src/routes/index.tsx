@@ -1,9 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Building2, Briefcase, FileCheck2, KeyRound, LandPlot, MessageCircle, Search, ShieldCheck, Users } from "lucide-react";
 import { listings } from "@/data/listings";
-import { CATEGORIES, ZONES } from "@/lib/site";
+import { ZONES } from "@/lib/site";
 import { CtaBand } from "@/components/site/Layout";
 import { CountUp, Eyebrow, PropertyCard, Reveal, SectionTitle, TextLink } from "@/components/site/ui";
+import { HomeSearchForm } from "@/components/site/HomeSearchForm";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -55,42 +56,7 @@ function Home() {
       </section>
 
       <div className="page-width relative z-10 -mt-32">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            const d = new FormData(e.currentTarget);
-            const s: Record<string, string> = {};
-            for (const k of ["category", "zone", "maxPrice"]) { const x = String(d.get(k) ?? ""); if (x) s[k] = x; }
-            navigate({ to: "/biens", search: s });
-          }}
-          className="rounded-xl bg-card p-6 shadow-[0_30px_60px_-30px_oklch(0.27_0.03_262/0.4)]"
-        >
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-lg bg-pale text-primary"><Search size={19} /></span>
-              <div><strong className="block font-heading">Que recherchez-vous ?</strong><small className="text-xs text-muted-foreground">Quelques critères, et nous trouvons la suite.</small></div>
-            </div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground"><ShieldCheck size={14} className="text-primary" /> Une recherche en confiance</span>
-          </div>
-          <div className="grid items-end gap-4 md:grid-cols-[1fr_1.2fr_1fr_auto]">
-            <label className="text-[11px] text-muted-foreground">Type de bien
-              <select name="category" className="mt-1 w-full border-b bg-transparent py-2 text-sm text-foreground outline-hidden focus:border-primary">
-                <option value="">Tous les types</option>
-                {CATEGORIES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-              </select>
-            </label>
-            <label className="text-[11px] text-muted-foreground">Localisation
-              <select name="zone" className="mt-1 w-full border-b bg-transparent py-2 text-sm text-foreground outline-hidden focus:border-primary">
-                <option value="">Ouagadougou…</option>
-                {ZONES.map((z) => <option key={z}>{z}</option>)}
-              </select>
-            </label>
-            <label className="text-[11px] text-muted-foreground">Budget maximum
-              <input name="maxPrice" type="number" min="0" placeholder="Votre budget" className="mt-1 w-full border-b bg-transparent py-2 text-sm text-foreground outline-hidden focus:border-primary" />
-            </label>
-            <button className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5">Rechercher <ArrowRight size={17} /></button>
-          </div>
-        </form>
+        <HomeSearchForm onSearch={(search) => { void navigate({ to: "/biens", search }); }} />
       </div>
 
       <section className="page-width py-24">
