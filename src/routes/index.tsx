@@ -34,7 +34,7 @@ function Home() {
             <div className="inline-flex items-center gap-2 rounded-full border border-gold/60 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.1em]">
               <span className="size-1.5 rounded-full bg-gold" /> Agence immobilière de confiance
             </div>
-            <h1 className="display mt-8 text-6xl md:text-[5.6rem]">Trouvez le bien immobilier <em className="not-italic text-brand">qui vous ressemble.</em></h1>
+            <h1 className="display mt-8 text-5xl md:text-7xl">Trouvez le bien immobilier <em className="not-italic text-brand">qui vous ressemble.</em></h1>
             <p className="mt-8 max-w-lg leading-relaxed">Parcelles, terrains, villas et belles opportunités. À Ouagadougou, nous donnons du concret à vos projets.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/biens" className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3.5 text-sm font-bold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5">Voir nos biens <ArrowRight size={17} /></Link>
@@ -49,10 +49,6 @@ function Home() {
                 <i className="grid size-8 place-items-center rounded-full border-2 border-navy bg-brand not-italic text-navy">+</i>
               </div>
               <span><strong className="block text-xs">Un accompagnement de proximité</strong><small className="text-[11px] opacity-80">De la première visite à la remise des clés</small></span>
-            </div>
-            <div className="flex items-center gap-4 text-xs">
-              <span className="font-mono text-gold">01 / 04</span>
-              <span>Des projets bien accompagnés<br />commencent ici.</span>
             </div>
           </div>
         </div>
@@ -102,6 +98,7 @@ function Home() {
           <SectionTitle eyebrow="Sélection ABDEL IMMO" title="Des biens à découvrir" subtitle="Une sélection soignée pour donner forme à vos projets." />
           <TextLink to="/biens">Voir tout le catalogue</TextLink>
         </Reveal>
+        {featured.length === 0 && <p className="rounded-xl border bg-card p-8 text-center text-muted-foreground">Nos prochaines offres arrivent bientôt. Contactez-nous pour connaître les biens disponibles.</p>}
         <div className="grid gap-6 md:grid-cols-3">
           {featured.map((l, i) => <Reveal key={l.id} delay={i * 100}><PropertyCard l={l} /></Reveal>)}
         </div>
