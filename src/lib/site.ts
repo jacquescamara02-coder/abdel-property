@@ -3,6 +3,8 @@ export const PHONE2 = "75769494";
 export const WA =
   "https://wa.me/22673772344?text=Bonjour%20ABDEL%20IMMO%2C%20je%20souhaite%20avoir%20plus%20d%27informations.";
 export const MAPS = "https://maps.google.com/?q=Nagrin,+Ouagadougou,+Burkina+Faso";
+export const FACEBOOK = "https://www.facebook.com/abdelimmoburkina";
+export const INSTAGRAM = "https://www.instagram.com/tassembedo215";
 
 export const ZONES = [
   "Ouaga 2000 – Extension Sud",

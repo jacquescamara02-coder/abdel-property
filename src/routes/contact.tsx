@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, ExternalLink, Facebook, Instagram, MapPin, Phone } from "lucide-react";
-import { MAPS, PHONE, PHONE2, WA } from "@/lib/site";
+import { FACEBOOK, INSTAGRAM, MAPS, PHONE, PHONE2, WA } from "@/lib/site";
 import { Eyebrow, PageHero, Reveal, WhatsAppIcon } from "@/components/site/ui";
 import { AppointmentForm } from "@/components/site/forms";
 
@@ -41,8 +41,8 @@ function Contact() {
           <div className="flex gap-3 pt-2"><MapPin className="text-brand" /><span><small className="block text-[10px] tracking-wider opacity-70">NOUS TROUVER</small><b>Nagrin, vers la station ORIX</b><p className="text-sm opacity-80">Ouagadougou, Burkina Faso</p></span></div>
           <div className="flex flex-wrap gap-2 pt-2 text-sm">
             <a href={WA} target="_blank" rel="noreferrer" aria-label="Contacter ABDEL IMMO sur WhatsApp" title="WhatsApp" className="grid size-10 place-items-center rounded-full border border-navy-foreground/25 transition-colors duration-200 hover:border-brand hover:text-brand"><WhatsAppIcon size={18} /></a>
-            <a href="https://www.facebook.com/" className="inline-flex items-center gap-1.5 rounded-full border border-navy-foreground/25 px-3 py-2 hover:border-brand"><Facebook size={16} /> Facebook</a>
-            <a href="https://www.instagram.com/" className="inline-flex items-center gap-1.5 rounded-full border border-navy-foreground/25 px-3 py-2 hover:border-brand"><Instagram size={16} /> Instagram</a>
+            <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" aria-label="ABDEL IMMO sur Facebook" title="ABDEL IMMO sur Facebook" className="inline-flex items-center gap-1.5 rounded-full border border-navy-foreground/25 px-3 py-2 transition-colors duration-200 hover:border-brand hover:text-brand"><Facebook size={16} /> Facebook</a>
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label="ABDEL IMMO sur Instagram" title="ABDEL IMMO sur Instagram" className="inline-flex items-center gap-1.5 rounded-full border border-navy-foreground/25 px-3 py-2 transition-colors duration-200 hover:border-brand hover:text-brand"><Instagram size={16} /> Instagram</a>
           </div>
           <a href={MAPS} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 pt-2 text-sm font-bold text-brand"><MapPin size={17} /> Itinéraire vers Nagrin <ExternalLink size={15} /></a>
         </Reveal>

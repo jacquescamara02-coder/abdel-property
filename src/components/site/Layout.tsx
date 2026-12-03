@@ -1,7 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Facebook, Instagram, MapPin, Menu, Phone, X } from "lucide-react";
-import { NAV, PHONE, PHONE2, WA } from "@/lib/site";
+import { FACEBOOK, INSTAGRAM, NAV, PHONE, PHONE2, WA } from "@/lib/site";
 import { Eyebrow, WhatsAppIcon } from "./ui";
 
 function NavA({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
@@ -125,6 +125,22 @@ export function CtaBand() {
   );
 }
 
+const SOCIALS: { href: string; label: string; icon: ReactNode }[] = [
+  { href: FACEBOOK, label: "ABDEL IMMO sur Facebook", icon: <Facebook size={15} /> },
+  { href: INSTAGRAM, label: "ABDEL IMMO sur Instagram", icon: <Instagram size={15} /> },
+  { href: WA, label: "ABDEL IMMO sur WhatsApp", icon: <WhatsAppIcon size={15} /> },
+];
+
+export function SocialLinks({ className = "" }: { className?: string }) {
+  return (
+    <div className={`flex gap-2 ${className}`}>
+      {SOCIALS.map(({ href, label, icon }) => (
+        <a key={label} href={href} aria-label={label} title={label} target="_blank" rel="noopener noreferrer" className="grid size-9 place-items-center rounded-full border border-navy-foreground/40 text-navy-foreground transition-colors duration-200 hover:border-brand hover:bg-brand hover:text-navy">{icon}</a>
+      ))}
+    </div>
+  );
+}
+
 function Footer() {
   return (
     <footer className="bg-navy text-navy-foreground">
@@ -132,11 +148,7 @@ function Footer() {
         <div>
           <div className="inline-block rounded bg-card p-2"><img src="/images/abdel-immo-logo.jpeg" alt="ABDEL IMMO" className="h-14 w-auto" loading="lazy" /></div>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-navy-foreground/80">Des choix immobiliers éclairés, au plus près de vos projets et de votre réalité.</p>
-          <div className="mt-5 flex gap-2">
-            {[["https://www.facebook.com/", "Facebook", <Facebook size={15} key="f" />], ["https://www.instagram.com/", "Instagram", <Instagram size={15} key="i" />], [WA, "WhatsApp", <WhatsAppIcon size={15} key="w" />]].map(([h, l, ic]) => (
-              <a key={l as string} href={h as string} aria-label={l as string} target="_blank" rel="noreferrer" className="grid size-9 place-items-center rounded-full border border-navy-foreground/25 transition-colors duration-200 hover:border-brand hover:text-brand">{ic}</a>
-            ))}
-          </div>
+          <SocialLinks className="mt-5" />
         </div>
         <div>
           <h3 className="mb-4 font-semibold tracking-tight">Explorer</h3>
