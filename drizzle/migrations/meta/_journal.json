@@ -22,6 +22,27 @@
       "when": 1796220102463,
       "tag": "0002_add_appointment_desired_location",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796317104445,
+      "tag": "0003_create_properties_and_admin_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796317170392,
+      "tag": "0004_restrict_property_photo_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796317209574,
+      "tag": "0005_assign_owner_admin_role",
+      "breakpoints": true
     }
   ]
 }

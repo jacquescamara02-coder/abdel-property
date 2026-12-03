@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, ChevronDown, Facebook, Instagram, MapPin, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Facebook, Instagram, MapPin, Menu, Phone, UserRound, X } from "lucide-react";
 import { FACEBOOK, INSTAGRAM, NAV, PHONE, PHONE2, WA } from "@/lib/site";
 import { Eyebrow, WhatsAppIcon } from "./ui";
 
@@ -13,7 +13,7 @@ function NavA({ href, className, children }: { href: string; className?: string;
   );
 }
 
-function Header() {
+function Header({ sessionEmail }: { sessionEmail: string | null }) {
   const [open, setOpen] = useState(false);
   const [drop, setDrop] = useState(false);
   const { pathname } = useLocation();
@@ -69,6 +69,9 @@ function Header() {
             {link("/contact", "Contact")}
           </nav>
           <div className="flex items-center gap-2">
+            <Link to="/admin" aria-label={sessionEmail ? "Ouvrir mon espace propriétaire" : "Connexion à l’espace propriétaire"} title={sessionEmail ? "Mon espace" : "Espace propriétaire"} className="hidden h-11 items-center gap-2 rounded-md border px-3 text-xs font-semibold transition-colors duration-200 hover:bg-pale sm:flex">
+              <UserRound size={17} /><span className="hidden xl:inline">{sessionEmail ? "Mon espace" : "Espace pro"}</span>
+            </Link>
             <a href={WA} target="_blank" rel="noreferrer" aria-label="Contacter ABDEL IMMO sur WhatsApp" title="WhatsApp" className="hidden size-11 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 sm:grid">
               <WhatsAppIcon size={21} />
             </a>
@@ -94,6 +97,10 @@ function Header() {
                 <ArrowRight size={18} className="shrink-0 text-primary" />
               </NavA>
             ))}
+            <NavA href="/admin" className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b py-4 transition-colors duration-200 hover:text-primary">
+              <span className="min-w-0"><span className="block text-base font-semibold">{sessionEmail ? "Mon espace" : "Espace propriétaire"}</span><small className="block text-sm text-muted-foreground">Publication et gestion des annonces</small></span>
+              <UserRound size={18} className="shrink-0 text-primary" />
+            </NavA>
           </div>
           <div className="grid shrink-0 grid-cols-[1fr_auto] items-center gap-3 border-t p-5">
             <a href={`tel:+226${PHONE}`} className="flex items-center justify-center gap-2 rounded-md border px-4 py-3 text-sm font-bold"><Phone size={16} /> Appeler</a>
@@ -174,10 +181,10 @@ function Footer() {
   );
 }
 
-export function SiteLayout({ children }: { children: ReactNode }) {
+export function SiteLayout({ children, sessionEmail = null }: { children: ReactNode; sessionEmail?: string | null }) {
   return (
     <div className="min-h-screen">
-      <Header />
+      <Header sessionEmail={sessionEmail} />
       <main>{children}</main>
       <Footer />
       <a href={WA} target="_blank" rel="noreferrer" aria-label="Contacter ABDEL IMMO sur WhatsApp" title="WhatsApp" data-testid="link-floating-whatsapp" className="whatsapp-float fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-brand text-navy shadow-lg">

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { SlidersHorizontal, SearchX, School, Tractor, HeartHandshake, Baby, Factory, Building } from "lucide-react";
-import { listings } from "@/data/listings";
+import { publishedPropertiesQuery } from "@/lib/properties.queries";
 import { CATEGORIES, WA, ZONES, categoryLabel } from "@/lib/site";
 import { CtaBand } from "@/components/site/Layout";
 import { PageHero, PropertyCard, Reveal, SectionTitle, Eyebrow, WhatsAppIcon } from "@/components/site/ui";
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/biens/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(publishedPropertiesQuery()),
   component: Biens,
 });
 
@@ -39,6 +41,7 @@ const inputCls = "mt-1.5 w-full rounded-md border border-input bg-card px-3 py-2
 function Biens() {
   const s = Route.useSearch();
   const navigate = Route.useNavigate();
+  const { data: listings } = useSuspenseQuery(publishedPropertiesQuery());
   const set = (k: keyof S, v: string) => navigate({ to: ".", search: (p: S) => { const n = { ...p }; if (v) n[k] = v; else delete n[k]; return n; }, replace: true, resetScroll: false });
   const tab = s.tab ?? "all";
   const num = (x?: string) => (x ? Number(x) : undefined);

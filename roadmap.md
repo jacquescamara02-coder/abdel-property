@@ -1,5 +1,12 @@
 # Demandes en cours
 
+- [ ] Transformer la galerie en albums filtrables comme sur l’exemple du client.
+- [ ] Faire apparaître automatiquement les photos des annonces publiées dans les albums correspondants.
+- [ ] Créer un espace privé réservé au propriétaire pour publier des annonces avec photos, superficie, prix, documents et contacts.
+- [ ] Afficher les annonces publiées dans le catalogue et leur fiche détaillée.
+- [ ] Attribuer automatiquement l’accès administrateur à l’adresse e-mail confirmée du propriétaire.
+- [ ] Vérifier la publication réelle, les albums, les permissions et l’affichage aux quatre tailles d’écran.
+
 - [x] Retirer les images génériques des cartes de quartiers sur l’accueil.
 - [x] Créer une page « Galerie » dédiée avec les trois photos du client et un agrandissement cliquable.
 - [x] Ajouter la page Galerie au menu.

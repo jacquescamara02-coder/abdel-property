@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUpRight, Building2, Briefcase, FileCheck2, KeyRound, LandPlot, MapPin, MessageCircle, Search, ShieldCheck, Users } from "lucide-react";
-import { listings } from "@/data/listings";
+import { publishedPropertiesQuery } from "@/lib/properties.queries";
 import { ZONES } from "@/lib/site";
 import { CtaBand } from "@/components/site/Layout";
 import { CountUp, Eyebrow, PropertyCard, Reveal, SectionTitle, TextLink } from "@/components/site/ui";
@@ -17,12 +18,14 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(publishedPropertiesQuery()),
   component: Home,
 });
 
 function Home() {
   const navigate = useNavigate();
-  const featured = listings.filter((l) => l.featured).slice(0, 3);
+  const { data: properties } = useSuspenseQuery(publishedPropertiesQuery());
+  const featured = properties.filter((l) => l.featured).slice(0, 3);
   return (
     <>
       <section className="relative overflow-hidden bg-navy text-navy-foreground">

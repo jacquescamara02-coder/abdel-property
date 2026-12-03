@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Bath, LandPlot, MapPin, Star } from "lucide-react";
-import type { Listing } from "@/data/listings";
+import type { Property } from "@/lib/properties";
 import { categoryLabel, formatPrice, formatSurface, imageFor, statusLabel } from "@/lib/site";
 
 export function WhatsAppIcon({ size = 20, className = "" }: { size?: number; className?: string }) {
@@ -101,11 +101,11 @@ export function PageHero({ eyebrow, title, subtitle, crumbs }: { eyebrow: string
   );
 }
 
-export function PropertyCard({ l }: { l: Listing }) {
+export function PropertyCard({ l }: { l: Property }) {
   return (
     <article className="lift zoom-img group overflow-hidden rounded-xl border bg-card">
       <Link to="/biens/$id" params={{ id: String(l.id) }} className="relative block aspect-[16/10] overflow-hidden">
-        <img src={imageFor(l.category)} alt={l.title} loading="lazy" className="h-full w-full object-cover" />
+        <img src={l.photos[0] ?? imageFor(l.category)} alt={l.title} loading="lazy" className="h-full w-full object-cover" />
         <span className="absolute left-3 top-3 rounded-md bg-card px-2.5 py-1 text-[11px] font-semibold">{categoryLabel(l.category)}</span>
         {l.featured && (
           <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-gold px-2.5 py-1 text-[11px] font-semibold text-navy">
