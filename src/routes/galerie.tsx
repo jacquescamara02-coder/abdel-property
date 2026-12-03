@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { CtaBand } from "@/components/site/Layout";
 import { PhotoGallery } from "@/components/site/PhotoGallery";
 import { Eyebrow } from "@/components/site/ui";
@@ -21,7 +20,7 @@ export const Route = createFileRoute("/galerie")({
 });
 
 function GalleryPage() {
-  const { data: properties } = useSuspenseQuery(publishedPropertiesQuery());
+  const properties = Route.useLoaderData();
   return (
     <>
       <section className="bg-navy py-20 text-navy-foreground md:py-24">

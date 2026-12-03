@@ -43,6 +43,13 @@
       "when": 1796317209574,
       "tag": "0005_assign_owner_admin_role",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796317738473,
+      "tag": "0006_require_signed_published_property_photos",
+      "breakpoints": true
     }
   ]
 }

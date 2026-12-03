@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { SlidersHorizontal, SearchX, School, Tractor, HeartHandshake, Baby, Factory, Building } from "lucide-react";
 import { publishedPropertiesQuery } from "@/lib/properties.queries";
 import { CATEGORIES, WA, ZONES, categoryLabel } from "@/lib/site";
@@ -41,7 +40,7 @@ const inputCls = "mt-1.5 w-full rounded-md border border-input bg-card px-3 py-2
 function Biens() {
   const s = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data: listings } = useSuspenseQuery(publishedPropertiesQuery());
+  const listings = Route.useLoaderData();
   const set = (k: keyof S, v: string) => navigate({ to: ".", search: (p: S) => { const n = { ...p }; if (v) n[k] = v; else delete n[k]; return n; }, replace: true, resetScroll: false });
   const tab = s.tab ?? "all";
   const num = (x?: string) => (x ? Number(x) : undefined);

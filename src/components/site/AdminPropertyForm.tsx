@@ -146,9 +146,10 @@ export function AdminPropertyForm() {
         </label>
       </div>
 
-      <label className="block rounded-lg border border-dashed bg-muted p-5 text-sm font-semibold">
+      <label className="block cursor-pointer rounded-lg border border-dashed bg-muted p-5 text-sm font-semibold">
         <span className="flex items-center gap-2"><Camera size={18} className="text-primary" /> Photos du bien</span>
-        <input required type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(e) => setFiles([...(e.target.files ?? [])].slice(0, 12))} className="mt-3 w-full text-xs font-normal file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2.5 file:font-semibold file:text-primary-foreground" />
+        <input required type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={(e) => setFiles([...(e.target.files ?? [])].slice(0, 12))} className="sr-only" />
+        <span className="mt-3 inline-flex rounded-md bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground">Choisir les photos</span>
         <small className="mt-2 block font-normal text-muted-foreground">JPG, PNG ou WebP. 12 photos maximum, 8 Mo chacune. {files.length ? `${files.length} photo${files.length > 1 ? "s" : ""} sélectionnée${files.length > 1 ? "s" : ""}.` : ""}</small>
       </label>
 

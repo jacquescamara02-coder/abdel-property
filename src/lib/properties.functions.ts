@@ -26,9 +26,8 @@ async function signPropertyPhotos(client: SupabaseClient<Database>, rows: Proper
   return rows.map((row) => toProperty(row, photoUrls));
 }
 
-function publicClient() {
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  return createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+function publicClient(url: string, key: string) {
+  return createClient<Database>(url, key, {
     auth: { persistSession: false },
     global: { fetch: (input, init) => {
       const headers = new Headers(init?.headers);
@@ -39,27 +38,29 @@ function publicClient() {
   });
 }
 
-async function assertAdmin(supabase: SupabaseClient<Database>, userId: string) {
+export async function assertAdmin(supabase: SupabaseClient<Database>, userId: string) {
   const { data, error } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
   if (error) throw new Error(error.message);
   if (!data) throw new Error("Accès réservé à l’administrateur");
 }
 
 export const getPublishedProperties = createServerFn({ method: "GET" }).handler(async () => {
-  const supabase = publicClient();
+  const supabase = publicClient(process.env["SUPABASE_URL"]!, process.env["SUPABASE_PUBLISHABLE_KEY"]!);
   const { data, error } = await supabase.from("properties").select(PROPERTY_SELECT).eq("published", true).order("created_at", { ascending: false });
   if (error) throw new Error(error.message);
-  return signPropertyPhotos(supabase, data, process.env["VITE_SUPABASE_URL"]);
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  return signPropertyPhotos(supabaseAdmin, data, process.env["VITE_SUPABASE_URL"]);
 });
 
 export const getPublishedProperty = createServerFn({ method: "GET" })
   .inputValidator((input) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data }) => {
-    const supabase = publicClient();
+    const supabase = publicClient(process.env["SUPABASE_URL"]!, process.env["SUPABASE_PUBLISHABLE_KEY"]!);
     const { data: row, error } = await supabase.from("properties").select(PROPERTY_SELECT).eq("id", data.id).eq("published", true).maybeSingle();
     if (error) throw new Error(error.message);
     if (!row) return null;
-    const [property] = await signPropertyPhotos(supabase, [row], process.env["VITE_SUPABASE_URL"]);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const [property] = await signPropertyPhotos(supabaseAdmin, [row], process.env["VITE_SUPABASE_URL"]);
     return property ?? null;
   });
 
@@ -125,6 +126,22 @@ export const createProperty = createServerFn({ method: "POST" })
     }).select("id").single();
     if (error) throw new Error(error.message);
     return { id: row.id };
+  });
+
+export const deleteProperty = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input) => z.object({ id: z.string().uuid() }).parse(input))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { data: row, error: readError } = await context.supabase.from("properties").select("photo_paths").eq("id", data.id).single();
+    if (readError) throw new Error(readError.message);
+    const { error: deleteError } = await context.supabase.from("properties").delete().eq("id", data.id);
+    if (deleteError) throw new Error(deleteError.message);
+    if (row.photo_paths.length) {
+      const { error: storageError } = await context.supabase.storage.from("biens").remove(row.photo_paths);
+      if (storageError) throw new Error(storageError.message);
+    }
+    return { success: true };
   });
 
 export const setPropertyPublished = createServerFn({ method: "POST" })

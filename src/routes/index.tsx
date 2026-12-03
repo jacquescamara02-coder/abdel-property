@@ -1,5 +1,4 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, ArrowUpRight, Building2, Briefcase, FileCheck2, KeyRound, LandPlot, MapPin, MessageCircle, Search, ShieldCheck, Users } from "lucide-react";
 import { publishedPropertiesQuery } from "@/lib/properties.queries";
 import { ZONES } from "@/lib/site";
@@ -24,7 +23,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const navigate = useNavigate();
-  const { data: properties } = useSuspenseQuery(publishedPropertiesQuery());
+  const properties = Route.useLoaderData();
   const featured = properties.filter((l) => l.featured).slice(0, 3);
   return (
     <>

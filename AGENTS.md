@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Listings live in `src/data/listings.ts` (copied from the client's Replit site); no admin yet, so edit there.
+- Published listings live in `public.properties`; only the owner role can manage them at `/admin`, while the catalogue, detail pages and gallery read them through server functions with signed private photo URLs.
 - Visitor forms (appointments, submissions, inquiries) insert directly into Cloud tables via the browser client; tables are insert-only for visitors, photos go to the private `annonces` bucket.
 - Shared header/footer/WhatsApp button wrap `<Outlet />` in `__root.tsx` via `SiteLayout`.
 - HomeSearchForm keeps known-zone catalogue searches separate from personalized requests stored in appointments, so free locations and contact details reach the owner without changing catalogue filters.

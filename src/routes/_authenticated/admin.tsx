@@ -1,11 +1,11 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { Eye, EyeOff, LogOut, ShieldAlert } from "lucide-react";
+import { Eye, EyeOff, LogOut, ShieldAlert, Trash2 } from "lucide-react";
 import { AdminPropertyForm } from "@/components/site/AdminPropertyForm";
 import { formatPrice, formatSurface } from "@/lib/site";
 import { adminPropertiesQuery } from "@/lib/properties.queries";
-import { getMyAdminStatus, setPropertyPublished } from "@/lib/properties.functions";
+import { deleteProperty, getMyAdminStatus, setPropertyPublished } from "@/lib/properties.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -75,6 +75,20 @@ function AdminWorkspace({ onSignOut }: { onSignOut: () => void }) {
     }
   };
 
+  const remove = async (id: string, title: string) => {
+    if (!window.confirm(`Supprimer définitivement « ${title} » et ses photos ?`)) return;
+    setBusyId(id);
+    setError("");
+    try {
+      await deleteProperty({ data: { id } });
+      await queryClient.invalidateQueries({ queryKey: ["properties"] });
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "La suppression a échoué.");
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   return (
     <div className="page-width py-12 md:py-16">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -108,10 +122,13 @@ function AdminWorkspace({ onSignOut }: { onSignOut: () => void }) {
                     <p className="mt-2 text-sm font-bold text-primary">{formatPrice(property.price)}</p>
                   </div>
                 </div>
-                <button disabled={busyId === property.id} onClick={() => void togglePublished(property.id, !property.published)} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-xs font-bold transition-colors duration-200 hover:bg-muted disabled:opacity-50">
-                  {property.published ? <EyeOff size={15} /> : <Eye size={15} />}
-                  {busyId === property.id ? "Mise à jour…" : property.published ? "Retirer du site" : "Publier sur le site"}
-                </button>
+                <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
+                  <button disabled={busyId === property.id} onClick={() => void togglePublished(property.id, !property.published)} className="inline-flex items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-xs font-bold transition-colors duration-200 hover:bg-muted disabled:opacity-50">
+                    {property.published ? <EyeOff size={15} /> : <Eye size={15} />}
+                    {busyId === property.id ? "Mise à jour…" : property.published ? "Retirer du site" : "Publier sur le site"}
+                  </button>
+                  <button disabled={busyId === property.id} onClick={() => void remove(property.id, property.title)} aria-label={`Supprimer ${property.title}`} className="grid size-10 place-items-center rounded-md border text-destructive transition-colors duration-200 hover:bg-destructive/10 disabled:opacity-50"><Trash2 size={16} /></button>
+                </div>
               </article>
             ))}
             {!properties.length && <p className="rounded-xl border bg-card p-6 text-sm text-muted-foreground">Votre première annonce apparaîtra ici.</p>}

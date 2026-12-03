@@ -25,7 +25,7 @@ const RESPONSABLE_PHOTOS: GalleryPhoto[] = [
   { src: costumeAsset.url, alt: "Portrait du responsable en veste sombre et chemise bleue", album: "responsable" },
 ];
 
-function albumFor(property: Property): Album {
+export function albumFor(property: Property): Album {
   if (property.category === "parcelle") return "parcelle";
   if (property.category === "terrain") return "terrain";
   if (["grande_surface", "projet_industriel"].includes(property.category)) return "grande_surface";

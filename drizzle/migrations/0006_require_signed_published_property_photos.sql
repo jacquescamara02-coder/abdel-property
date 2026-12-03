@@ -1,0 +1,1 @@
+DROP POLICY "Public can view published property photos" ON storage.objects;
