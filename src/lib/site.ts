@@ -53,6 +53,7 @@ export const NAV: [string, string, string][] = [
   ["Nos zones d’intervention", "Villes, quartiers et localités", "/biens#zones"],
   ["Terrains & grands projets", "Opportunités foncières et professionnelles", "/biens#grands-projets"],
   ["Nos services", "Accompagnement et gestion immobilière", "/services"],
+  ["Galerie", "ABDEL IMMO en images", "/galerie"],
   ["Publier une annonce", "Propriétaires et partenaires", "/services#publier"],
   ["À propos", "Notre entreprise et nos engagements", "/services#a-propos"],
   ["Prise de rendez-vous", "Demande de visite et renseignements", "/contact#rendez-vous"],

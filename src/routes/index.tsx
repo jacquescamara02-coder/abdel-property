@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Building2, Briefcase, FileCheck2, KeyRound, LandPlot, MessageCircle, Search, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, Briefcase, FileCheck2, KeyRound, LandPlot, MapPin, MessageCircle, Search, ShieldCheck, Users } from "lucide-react";
 import { listings } from "@/data/listings";
 import { ZONES } from "@/lib/site";
 import { CtaBand } from "@/components/site/Layout";
@@ -19,8 +19,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-
-const zoneImgs = ["/images/terrain-ouaga.jpg", "/images/villa-ouaga.jpg", "/images/residence-ouaga.jpg"];
 
 function Home() {
   const navigate = useNavigate();
@@ -110,14 +108,14 @@ function Home() {
         </Reveal>
         <div className="grid gap-3.5 md:grid-cols-3">
           {ZONES.slice(0, 6).map((z, i) => (
-            <Reveal key={z} delay={(i % 3) * 80} className={[0, 3].includes(i) ? "md:col-span-2" : ""}>
-              <Link to="/biens" search={{ zone: z }} className="zoom-img group relative block h-[185px] overflow-hidden rounded-xl">
-                <img src={zoneImgs[i % 3]} alt="" loading="lazy" className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-linear-to-t from-navy/85 to-transparent" />
-                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between text-navy-foreground">
-                  <span><small className="block font-mono text-[10px] uppercase tracking-wider opacity-80">Zone d’intervention</small><strong className="font-heading text-lg tracking-tight">{z}</strong></span>
-                  <ArrowUpRight size={18} className="text-gold transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </div>
+            <Reveal key={z} delay={(i % 3) * 80}>
+              <Link to="/biens" search={{ zone: z }} className="lift group flex min-h-[132px] items-center gap-4 rounded-xl border bg-card p-6">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-pale text-primary"><MapPin size={20} /></span>
+                <span className="min-w-0 flex-1">
+                  <small className="block text-[11px] font-bold uppercase tracking-[0.12em] text-muted-foreground">Zone d’intervention</small>
+                  <strong className="mt-1 block font-heading text-lg">{z}</strong>
+                </span>
+                <ArrowUpRight size={18} className="shrink-0 text-gold transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </Reveal>
           ))}

@@ -48,6 +48,7 @@ function Header() {
             {link("/", "Accueil")}
             {link("/biens", "Nos biens")}
             {link("/services", "Services")}
+            {link("/galerie", "Galerie")}
             <div className="relative" onMouseLeave={() => setDrop(false)}>
               <button onClick={() => setDrop((v) => !v)} onMouseEnter={() => setDrop(true)} aria-expanded={drop} className="flex items-center gap-1 py-2 text-[13px] font-medium transition-colors duration-200 hover:text-primary">
                 Explorer <ChevronDown size={15} className={`transition-transform duration-200 ${drop ? "rotate-180" : ""}`} />
