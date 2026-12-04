@@ -5,6 +5,8 @@ import { ZONES } from "@/lib/site";
 import { CtaBand } from "@/components/site/Layout";
 import { CountUp, Eyebrow, PropertyCard, Reveal, SectionTitle, TextLink } from "@/components/site/ui";
 import { HomeSearchForm } from "@/components/site/HomeSearchForm";
+import statutsDoc from "@/assets/statuts-abdel-immo.jpeg.asset.json";
+import ifuDoc from "@/assets/certificat-ifu-abdel-immo.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -159,6 +161,31 @@ function Home() {
               </Reveal>
             );
           })}
+        </div>
+      </section>
+
+      <section className="bg-muted py-24" aria-labelledby="documents-title">
+        <div className="page-width grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <Reveal>
+            <Eyebrow>Société déclarée</Eyebrow>
+            <h2 id="documents-title" className="display mt-3 text-4xl md:text-5xl">Une agence en règle, <span className="text-primary">en toute transparence.</span></h2>
+            <p className="mt-5 max-w-lg leading-relaxed text-muted-foreground">ABDEL IMMO est une société officiellement enregistrée au Burkina Faso. Nos documents sont consultables ici.</p>
+            <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+              {[["Forme juridique", "SARL"], ["IFU", "00263258A"], ["RCCM", "BF-OUA-01-2025-B13-03745"], ["Siège", "Ouagadougou, Secteur 16"]].map(([k, v]) => (
+                <div key={k} className="rounded-xl border bg-card p-4"><dt className="text-xs font-semibold uppercase tracking-[0.1em] text-muted-foreground">{k}</dt><dd className="mt-1 font-heading font-semibold">{v}</dd></div>
+              ))}
+            </dl>
+          </Reveal>
+          <div className="grid grid-cols-2 gap-4 sm:gap-6">
+            {[[statutsDoc.url, "Statuts de la société", "Statuts ABDEL IMMO"], [ifuDoc.url, "Certificat IFU", "Certificat d’immatriculation IFU d’ABDEL IMMO"]].map(([src, label, alt], i) => (
+              <Reveal key={label} delay={i * 120}>
+                <a href={src} target="_blank" rel="noopener noreferrer" className="lift group block cursor-pointer overflow-hidden rounded-xl border bg-card shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <img src={src} alt={alt} width={960} height={1280} loading="lazy" className="aspect-[3/4] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none" />
+                  <span className="flex items-center justify-between gap-2 p-3 text-sm font-semibold"><span className="flex items-center gap-2"><ShieldCheck size={16} className="shrink-0 text-primary" />{label}</span><ArrowUpRight size={15} className="shrink-0 text-gold" /></span>
+                </a>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
