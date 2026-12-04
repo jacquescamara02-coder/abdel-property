@@ -4,6 +4,7 @@ import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { Button } from "@/components/ui/button";
 import { lovable } from "@/integrations/lovable";
 import { supabase } from "@/integrations/supabase/client";
+import { EmailSignInForm } from "@/components/site/EmailSignInForm";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -59,11 +60,13 @@ function AuthPage() {
 
   return (
     <section className="page-width flex min-h-[65vh] items-center justify-center py-16">
-      <div className="w-full max-w-md rounded-xl border bg-card p-8 shadow-sm">
+      <div className="w-full max-w-md rounded-xl border bg-card p-6 shadow-sm sm:p-8">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">Espace privé</p>
         <h1 className="display mt-3 text-3xl">Connexion propriétaire</h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Connectez-vous pour ajouter vos biens, leurs photos et les publier dans le catalogue et la galerie.</p>
-        <div className="mt-8 space-y-3">
+        <EmailSignInForm disabled={loading !== null} onSignedIn={async () => { await navigate({ to: "/admin", replace: true }); }} />
+        <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />ou<span className="h-px flex-1 bg-border" /></div>
+        <div className="space-y-3">
           <Button type="button" variant="outline" disabled={loading !== null} onClick={() => void signIn("google")} className="h-12 w-full border-[#747775] bg-[#FFFFFF] font-medium text-[#1F1F1F] hover:bg-[#F2F2F2]">
             <GoogleLogo /> {loading === "google" ? "Connexion…" : "Continuer avec Google"}
           </Button>

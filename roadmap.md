@@ -1,5 +1,8 @@
 # Demandes en cours
 
+- [x] Activer la connexion par e-mail et vérifier le formulaire, le refus d’identifiants incorrects et les règles d’accès administrateur.
+- [ ] Créer le compte propriétaire avec les identifiants demandés : création dans Cloud → Utilisateurs requise, les outils disponibles ne permettent pas de créer un compte Cloud Auth.
+
 - [x] Transformer la galerie en albums filtrables comme sur l’exemple du client.
 - [x] Faire apparaître automatiquement les photos des annonces publiées dans les albums correspondants.
 - [x] Créer un espace privé réservé au propriétaire pour publier des annonces avec photos, superficie, prix, documents et contacts.
