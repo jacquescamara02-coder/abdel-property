@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Images, Maximize2, X } from "lucide-react";
 import portraitAsset from "@/assets/equipe-abdel-immo-portrait.jpeg.asset.json";
 import terrainAsset from "@/assets/equipe-abdel-immo-terrain.jpeg.asset.json";
 import costumeAsset from "@/assets/equipe-abdel-immo-costume.jpeg.asset.json";
+import fondateurAsset from "@/assets/fondateur-abdel-immo.jpeg.asset.json";
 import type { Property } from "@/lib/properties";
 import { Reveal } from "./ui";
 
@@ -23,6 +24,7 @@ const RESPONSABLE_PHOTOS: GalleryPhoto[] = [
   { src: portraitAsset.url, alt: "Portrait du responsable en tenue traditionnelle rayée bleue", album: "responsable" },
   { src: terrainAsset.url, alt: "Portrait du responsable en tenue traditionnelle colorée", album: "responsable" },
   { src: costumeAsset.url, alt: "Portrait du responsable en veste sombre et chemise bleue", album: "responsable" },
+  { src: fondateurAsset.url, alt: "Portrait du responsable en tenue traditionnelle marquée bleu et rouille", album: "responsable" },
 ];
 
 export function albumFor(property: Property): Album {

@@ -7,6 +7,7 @@ import { CountUp, Eyebrow, PropertyCard, Reveal, SectionTitle, TextLink } from "
 import { HomeSearchForm } from "@/components/site/HomeSearchForm";
 import statutsDoc from "@/assets/statuts-abdel-immo.jpeg.asset.json";
 import ifuDoc from "@/assets/certificat-ifu-abdel-immo.jpeg.asset.json";
+import founderPhoto from "@/assets/fondateur-abdel-immo.jpeg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -73,16 +74,26 @@ function Home() {
       </section>
 
       <section className="bg-muted py-24">
-        <div className="page-width grid items-center gap-14 lg:grid-cols-2">
-          <Reveal className="relative overflow-hidden rounded-xl">
-            <img src="/images/residence-ouaga.jpg" alt="Architecture résidentielle contemporaine à Ouagadougou" loading="lazy" className="aspect-[4/4.2] w-full object-cover" />
-            <div className="absolute inset-3 rounded-lg border border-gold/70" />
-            <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded bg-card px-3 py-2 text-[11px] font-semibold"><span className="size-2 rounded-full bg-primary" /> Ouagadougou, Burkina Faso</span>
+        <div className="page-width grid items-center gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)]">
+          <Reveal className="overflow-hidden rounded-xl border bg-card shadow-sm">
+            <div className="relative overflow-hidden">
+              <img src={founderPhoto.url} alt="Portrait du fondateur et président-directeur général d’ABDEL IMMO" width={960} height={1280} loading="lazy" className="aspect-[3/4] w-full object-cover object-top" />
+              <div className="absolute inset-3 rounded-lg border border-gold/70" />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+              <span>
+                <strong className="block font-heading text-lg">ABDEL</strong>
+                <small className="text-xs text-muted-foreground">Président-directeur général &amp; fondateur</small>
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full bg-pale px-3 py-1.5 text-[11px] font-semibold text-secondary-foreground"><span className="size-1.5 rounded-full bg-primary" /> Depuis 2010</span>
+            </div>
           </Reveal>
           <Reveal delay={100}>
-            <Eyebrow>À propos d’ABDEL IMMO</Eyebrow>
-            <h2 className="display text-5xl md:text-6xl">Le bon conseil.<br /><span className="text-primary">Au bon endroit.</span></h2>
-            <p className="mt-6 leading-relaxed text-muted-foreground">Un projet immobilier ne se résume pas à une adresse. Il faut comprendre le quartier, vérifier les documents et avancer au rythme qui vous convient. C’est notre manière de travailler.</p>
+            <Eyebrow>À propos du fondateur</Eyebrow>
+            <h2 className="display text-4xl md:text-5xl">Seize ans à vos côtés, <span className="text-primary">sur le terrain.</span></h2>
+            <p className="mt-6 leading-relaxed text-muted-foreground">ABDEL IMMO a été fondée en 2010. Son fondateur en est le président-directeur général : c’est aussi le responsable qui suit chaque dossier, de la première visite à la remise des clés.</p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">En 16 années d’expérience, il a vendu plus de mille parcelles et accompagné des projets de toutes tailles : un premier terrain, une maison familiale, un espace professionnel.</p>
+            {/* Le texte du fondateur envoyé par le client se collera ici. */}
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {[[ShieldCheck, "Sécurité foncière", "Des démarches suivies avec sérieux."], [Users, "Présence locale", "Une vraie connaissance du terrain."], [FileCheck2, "Accompagnement complet", "À chaque étape, sans zone grise."], [MessageCircle, "Échange transparent", "Un interlocuteur joignable, simplement."]].map(([Ic, t, d]) => {
                 const I = Ic as typeof ShieldCheck;
@@ -96,8 +107,12 @@ function Home() {
 
       <section className="bg-navy text-navy-foreground">
         <div className="page-width grid grid-cols-2 py-10 md:grid-cols-4">
-          {[[11, "+", "zones couvertes"], [100, "+", "clients accompagnés"], [50, "+", "biens vendus"], [100, "%", "engagement à vos côtés"]].map(([n, s, l], i) => (
-            <div key={l as string} className={`py-4 text-center ${i ? "md:border-l md:border-navy-foreground/15" : ""}`}>
+          <div className="py-4 text-center">
+            <strong className="display block text-4xl text-gold">2010</strong>
+            <span className="mt-2 block text-xs">année de création</span>
+          </div>
+          {[[16, "+", "années d’expérience"], [1000, "+", "parcelles vendues"], [11, "+", "zones couvertes"]].map(([n, s, l]) => (
+            <div key={l as string} className="py-4 text-center md:border-l md:border-navy-foreground/15">
               <strong className="display block text-4xl text-gold"><CountUp to={n as number} suffix={s as string} /></strong>
               <span className="mt-2 block text-xs">{l as string}</span>
             </div>

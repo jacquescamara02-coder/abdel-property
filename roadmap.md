@@ -25,3 +25,6 @@
 - [x] Ajouter une case libre « Lieu souhaité » au formulaire de rendez-vous et enregistrer sa valeur.
 - [x] Retirer les horaires affichés dans l’en-tête, le pied de page et la page contact.
 - [x] Vérifier les formulaires, l’affichage mobile et ordinateur, puis valider les changements.
+
+- [x] Mettre la photo du fondateur dans la section « À propos » avec le nom ABDEL, son rôle (PDG, responsable) et les statistiques (fondée en 2010, 16 ans d’expérience, plus de 1000 parcelles vendues).
+- [ ] Coller le texte du fondateur que le client doit envoyer dans la section « À propos ».
